@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Sign Up Form by Colorlib</title>
+
+    <!-- Font Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/assets/fonts/material-icon/css/material-design-iconic-font.min.css">
+
+    <!-- Main css -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+
+    <div class="main">
+
+        <section class="signup">
+            <!-- <img src="images/signup-bg.jpg" alt=""> -->
+            <div class="container">
+                <div class="signup-content">
+                    <form id="signup-form" class="signup-form" [formGroup]='RegistrationForm' (ngSubmit)="OnSubmit()">
+                        <h2 class="form-title">Create account</h2>
+                        <div class="form-group">
+                            <input type="text" class="form-input" formControlName="name" id="name"
+                                placeholder="Your Name" />
+                            <label *ngIf="RegistrationForm.controls['name']?.errors?.['required'] && ab"
+                                class="text-danger">This field is required</label>
+                            <label *ngIf="RegistrationForm.get('name')?.errors?.['minlength'] && ab"
+                                class="text-danger">
+                                Name must be at least 3 characters
+                            </label>
+
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-input" formControlName="email" id="email"
+                                placeholder="Your Email" />
+                            <label *ngIf="RegistrationForm.controls['email']?.errors?.['required'] && ab"
+                                class="text-danger">This field is required</label>
+                            <label *ngIf="RegistrationForm.controls['email']?.errors?.['email'] && ab"
+                                class="text-danger">Please enter a valid email address </label>
+                        </div>
+                        <!-- Password -->
+                        <div class="form-group" style="position: relative;">
+                            <input [type]="showPassword ? 'text' : 'password'" class="form-input"
+                                formControlName="password" id="password" placeholder="Password" />
+
+                            <i class="fa-solid" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+                                (click)="togglePasswordVisibility('password')">
+                            </i>
+                            <label *ngIf="RegistrationForm.get('password')?.errors?.['required'] && ab"
+                                class="text-danger">
+                                Password is required
+                            </label>
+                            <label *ngIf="RegistrationForm.get('password')?.errors?.['minlength'] && ab"
+                                class="text-danger">
+                                Password must be at least 6 characters
+                            </label>
+                        </div>
+
+                        <!-- Re-enter Password -->
+                        <div class="form-group" style="position: relative;">
+                            <input [type]="showRePassword ? 'text' : 'password'" class="form-input"
+                                formControlName="re_password" id="re_password" placeholder="Re-enter Password" />
+
+                            <i class="fa-solid" [ngClass]="showRePassword ? 'fa-eye-slash' : 'fa-eye'"
+                                (click)="togglePasswordVisibility('re_password')">
+                            </i>
+                            <label *ngIf="RegistrationForm.get('re_password')?.errors?.['required'] && ab"
+                                class="text-danger">
+                                Please confirm your password
+                            </label>
+
+                            <label *ngIf="RegistrationForm.get('re_password')?.errors?.['passwordMismatch'] && ab"
+                                class="text-danger">
+                                Passwords do not match
+                            </label>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <input type="submit" name="submit" id="submit" class="form-submit" value="Sign up" />
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JS -->
+    <script src="/assets/vendor/jquery/jquery.min.js"></script>
+    <script src="/assets/js/main.js"></script>
+</body><!-- This templates was made by Colorlib (https://colorlib.com) -->
+
+</html>
+<router-outlet></router-outlet>
